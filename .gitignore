@@ -64,3 +64,7 @@ V2rayNG/app/google-services.json
 # Ignore OS-specific files
 Thumbs.db
 .DS_Store
+
+# mir2ray-ui
+mir2ray-ui/node_modules/
+mir2ray-ui/dist/
