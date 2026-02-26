@@ -37,6 +37,7 @@ object SettingsManager {
     fun initApp(context: Context) {
         ensureDefaultSettings()
         ensureDefaultSubscription()
+        ensureMirSubscription()
         initRoutingRulesets(context)
         migrateServerListToSubscriptions()
         migrateHysteria2PinSHA256()
@@ -424,6 +425,7 @@ object SettingsManager {
         ensureDefaultValue(AppConfig.PREF_MUX_XUDP_CONCURRENCY, "8")
         ensureDefaultValue(AppConfig.PREF_FRAGMENT_LENGTH, "50-100")
         ensureDefaultValue(AppConfig.PREF_FRAGMENT_INTERVAL, "10-20")
+        ensureDefaultValue(AppConfig.PREF_UI_MODE_NIGHT, "2")
     }
 
     private fun ensureDefaultValue(key: String, default: String) {
@@ -526,6 +528,24 @@ object SettingsManager {
             if (subsList.count() > 1) {
                 swapSubscriptions(0, subsList.count() - 1)
             }
+        }
+    }
+
+    /**
+     * Ensures the Mir2Ray subscription is present in the subscription list.
+     * This is the exclusive subscription source for mir2ray configs.
+     */
+    private fun ensureMirSubscription() {
+        val mirSubUrl = AppConfig.MIR_SUBSCRIPTION_URL
+        val existing = MmkvManager.decodeSubscriptions()
+        val alreadyExists = existing.any { it.subscription.url == mirSubUrl }
+        if (!alreadyExists) {
+            val mirSub = SubscriptionItem(
+                remarks = AppConfig.MIR_SUBSCRIPTION_REMARKS,
+                url = mirSubUrl,
+                enabled = true,
+            )
+            encodeSubscription("", mirSub)
         }
     }
 

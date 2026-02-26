@@ -368,6 +368,7 @@ object MmkvManager {
 
     /**
      * Removes invalid server configurations.
+     * A server is invalid if its test delay is negative (failed) or exceeds 1000ms.
      *
      * @param guid The server GUID.
      * @return The number of server configurations removed.
@@ -376,7 +377,7 @@ object MmkvManager {
         var count = 0
         if (guid.isNotEmpty()) {
             decodeServerAffiliationInfo(guid)?.let { aff ->
-                if (aff.testDelayMillis < 0L) {
+                if (aff.testDelayMillis < 0L || aff.testDelayMillis > 1000L) {
                     removeServer(guid)
                     count++
                 }
@@ -384,7 +385,7 @@ object MmkvManager {
         } else {
             serverAffStorage.allKeys()?.forEach { key ->
                 decodeServerAffiliationInfo(key)?.let { aff ->
-                    if (aff.testDelayMillis < 0L) {
+                    if (aff.testDelayMillis < 0L || aff.testDelayMillis > 1000L) {
                         removeServer(key)
                         count++
                     }
