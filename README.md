@@ -9,6 +9,40 @@ A V2Ray client for Android, support [Xray core](https://github.com/XTLS/Xray-cor
 [![GitHub Releases](https://img.shields.io/github/downloads/2dust/v2rayNG/latest/total?logo=github)](https://github.com/2dust/v2rayNG/releases)
 [![Chat on Telegram](https://img.shields.io/badge/Chat%20on-Telegram-brightgreen.svg)](https://t.me/v2rayn)
 
+---
+
+## 🟢 Mir2Ray UI — Secure Proxy Manager
+
+A modern dark-themed V2Ray proxy manager web UI, mobile-optimized (360×720), built with **React + Tailwind CSS + Framer Motion**.
+
+### 📥 Download
+
+| Platform | File | Link |
+|----------|------|------|
+| 🌐 Web App | `mir2ray-ui-web.zip` | [Latest Release](https://github.com/desmondep/Mir2Ray/releases/latest) |
+
+> **How to use:** Download `mir2ray-ui-web.zip`, extract it, and open `index.html` in your browser.
+
+### ✨ Features
+- 🎨 Dark hacker-style theme with neon green & scanline effects
+- 📱 Mobile-optimized layout (360×720 px)
+- **3 main buttons:**
+  - 🔄 **Give New Configs** — Fetches configs from subscription URL, removes duplicates, filters pings (0–400ms), sorts by ping, and builds an intelligent best config
+  - ⚙️ **Optimize** — Clears and re-tests configs to find the best one
+  - ▶️ **Connect / Disconnect** — Connects via the best config, shows real-time ping (updated every 10 seconds)
+- Pulse/loader animations and Connected/Disconnected state indicators
+- Live status log showing what the app is doing
+
+### 🛠️ Build from source
+```bash
+cd mir2ray-ui
+npm install
+npm run build
+# Output in mir2ray-ui/dist/
+```
+
+---
+
 ### Telegram Channel
 [github_2dust](https://t.me/github_2dust)
 

@@ -1,0 +1,214 @@
+@import "tailwindcss";
+
+@theme {
+  --color-neon: #00ff88;
+  --color-neon-dim: #00cc66;
+  --color-bg: #0a0a0f;
+  --color-surface: #0f1117;
+  --color-border: #1a2030;
+  --font-mono: 'Courier New', Courier, monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #0a0a0f;
+  color: #00ff88;
+  font-family: 'Courier New', Courier, monospace;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  overflow-x: hidden;
+}
+
+#root {
+  width: 360px;
+  min-height: 720px;
+}
+
+/* Scanline overlay */
+.scanlines::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 255, 136, 0.015) 2px,
+    rgba(0, 255, 136, 0.015) 4px
+  );
+  pointer-events: none;
+  z-index: 10;
+  animation: scanmove 8s linear infinite;
+}
+
+@keyframes scanmove {
+  0% { background-position: 0 0; }
+  100% { background-position: 0 100px; }
+}
+
+/* Neon glow text */
+.neon-text {
+  color: #00ff88;
+  text-shadow: 0 0 8px #00ff88, 0 0 20px #00ff8855;
+}
+
+.neon-text-dim {
+  color: #00cc66;
+  text-shadow: 0 0 4px #00cc6644;
+}
+
+/* Neon border glow */
+.neon-border {
+  border: 1px solid #00ff88;
+  box-shadow: 0 0 8px #00ff8844, inset 0 0 8px #00ff8811;
+}
+
+.neon-border-dim {
+  border: 1px solid #1a3330;
+  box-shadow: 0 0 4px #00ff8811;
+}
+
+/* Button styles */
+.btn-neon {
+  background: transparent;
+  border: 1px solid #00ff88;
+  color: #00ff88;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 14px 20px;
+  width: 100%;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 10px #00ff8833, inset 0 0 10px #00ff8811;
+}
+
+.btn-neon::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, #00ff8822, transparent);
+  transition: left 0.4s ease;
+}
+
+.btn-neon:hover::before {
+  left: 100%;
+}
+
+.btn-neon:hover {
+  background: #00ff8811;
+  box-shadow: 0 0 20px #00ff8866, inset 0 0 15px #00ff8822;
+  text-shadow: 0 0 10px #00ff88;
+}
+
+.btn-neon:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.btn-neon.btn-connect {
+  border-color: #00ff88;
+}
+
+.btn-neon.btn-connected {
+  background: #00ff8811;
+  border-color: #00ff88;
+  color: #00ff88;
+  box-shadow: 0 0 20px #00ff8866;
+}
+
+.btn-neon.btn-optimize {
+  border-color: #0088ff;
+  color: #0088ff;
+  box-shadow: 0 0 10px #0088ff33;
+  text-shadow: 0 0 8px #0088ff55;
+}
+
+.btn-neon.btn-optimize:hover {
+  background: #0088ff11;
+  box-shadow: 0 0 20px #0088ff66;
+}
+
+/* Pulse ring animation */
+@keyframes pulse-ring {
+  0% { transform: scale(0.8); opacity: 1; }
+  100% { transform: scale(2.5); opacity: 0; }
+}
+
+.pulse-ring {
+  animation: pulse-ring 1.5s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+}
+
+/* Spinner */
+@keyframes spin-neon {
+  to { transform: rotate(360deg); }
+}
+
+.spin-neon {
+  animation: spin-neon 0.8s linear infinite;
+}
+
+/* Status log */
+.status-log {
+  background: #050508;
+  border: 1px solid #0a2020;
+  padding: 12px;
+  font-size: 11px;
+  line-height: 1.6;
+  min-height: 80px;
+  max-height: 160px;
+  overflow-y: auto;
+  font-family: 'Courier New', Courier, monospace;
+}
+
+.status-log::-webkit-scrollbar {
+  width: 4px;
+}
+
+.status-log::-webkit-scrollbar-track {
+  background: #0a0a0f;
+}
+
+.status-log::-webkit-scrollbar-thumb {
+  background: #00ff8844;
+}
+
+/* Flicker */
+@keyframes flicker {
+  0%, 95%, 100% { opacity: 1; }
+  96% { opacity: 0.8; }
+  97% { opacity: 1; }
+  98% { opacity: 0.7; }
+}
+
+.flicker {
+  animation: flicker 5s infinite;
+}
+
+/* Blinking cursor */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.blink {
+  animation: blink 1s step-end infinite;
+}
