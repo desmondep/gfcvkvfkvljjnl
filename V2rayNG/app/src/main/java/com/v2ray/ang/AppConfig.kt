@@ -122,6 +122,8 @@ object AppConfig {
     const val DELAY_TEST_URL2 = "https://www.google.com/generate_204"
 //    const val IP_API_URL = "https://speed.cloudflare.com/meta"
     const val IP_API_URL = "https://api.ip.sb/geoip"
+    const val MIR_SUBSCRIPTION_URL = "$GITHUB_RAW_URL/miraali1372/mirsub/main/subscription.txt"
+    const val MIR_SUBSCRIPTION_REMARKS = "mir2ray"
 
     /** DNS server addresses. */
     const val DNS_PROXY = "1.1.1.1"
@@ -161,7 +163,7 @@ object AppConfig {
 
     /** Notification channel IDs and names. */
     const val RAY_NG_CHANNEL_ID = "RAY_NG_M_CH_ID"
-    const val RAY_NG_CHANNEL_NAME = "v2rayNG Background Service"
+    const val RAY_NG_CHANNEL_NAME = "mir2ray Background Service"
     const val SUBSCRIPTION_UPDATE_CHANNEL = "subscription_update_channel"
     const val SUBSCRIPTION_UPDATE_CHANNEL_NAME = "Subscription Update Service"
 

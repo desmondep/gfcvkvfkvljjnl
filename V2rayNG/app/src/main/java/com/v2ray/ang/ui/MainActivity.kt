@@ -439,14 +439,17 @@ class MainActivity : HelperBaseActivity(), NavigationView.OnNavigationItemSelect
         lifecycleScope.launch(Dispatchers.IO) {
             val count = mainViewModel.updateConfigViaSubAll()
             delay(500L)
-            launch(Dispatchers.Main) {
+            withContext(Dispatchers.Main) {
                 if (count > 0) {
                     toast(getString(R.string.title_update_config_count, count))
-                    mainViewModel.reloadServerList()
+                    mainViewModel.removeDuplicatesAndReload()
+                    hideLoading()
+                    toast(getString(R.string.connection_test_testing_count, mainViewModel.serversCache.count()))
+                    mainViewModel.testAllRealPing()
                 } else {
                     toastError(R.string.toast_failure)
+                    hideLoading()
                 }
-                hideLoading()
             }
         }
         return true

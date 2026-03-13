@@ -215,8 +215,10 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     /**
      * Tests the TCP ping for all servers.
+     * Removes duplicates first, then runs the tests.
      */
     fun testAllTcping() {
+        removeDuplicatesAndReload()
         tcpingTestScope.coroutineContext[Job]?.cancelChildren()
         SpeedtestManager.closeAllTcpSockets()
         MmkvManager.clearAllTestDelayResults(serversCache.map { it.guid }.toList())
@@ -241,8 +243,10 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     /**
      * Tests the real ping for all servers.
+     * Removes duplicates first, then runs the tests.
      */
     fun testAllRealPing() {
+        removeDuplicatesAndReload()
         MessageUtil.sendMsg2TestService(getApplication(), AppConfig.MSG_MEASURE_CONFIG_CANCEL, "")
         MmkvManager.clearAllTestDelayResults(serversCache.map { it.guid }.toList())
         updateListAction.value = -1
@@ -320,6 +324,16 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 return index
         }
         return -1
+    }
+
+    /**
+     * Removes duplicate servers and reloads the server list.
+     * @return The number of removed duplicate servers.
+     */
+    fun removeDuplicatesAndReload(): Int {
+        val count = removeDuplicateServer()
+        reloadServerList()
+        return count
     }
 
     /**
@@ -442,13 +456,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     fun onTestsFinished() {
         viewModelScope.launch(Dispatchers.Default) {
-            if (MmkvManager.decodeSettingsBool(AppConfig.PREF_AUTO_REMOVE_INVALID_AFTER_TEST)) {
-                removeInvalidServer()
-            }
-
-            if (MmkvManager.decodeSettingsBool(AppConfig.PREF_AUTO_SORT_AFTER_TEST)) {
-                sortByTestResults()
-            }
+            removeInvalidServer()
+            sortByTestResults()
 
             withContext(Dispatchers.Main) {
                 reloadServerList()
